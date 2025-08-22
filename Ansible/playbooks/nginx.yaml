@@ -1,0 +1,32 @@
+---
+- name: Configure Nginx on web servers
+  hosts: web
+  become: true
+  vars:
+    nginx_port: 80
+  tasks:
+    - name: Ensure apt cache is updated
+      apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Ensure nginx is enabled and running
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Deploy index.html
+      copy:
+        dest: /var/www/html/index.html
+        content: |
+          <!doctype html>
+          <html><body><h1>Bootcamp Nginx</h1></body></html>
+        owner: www-data
+        group: www-data
+        mode: '0644'

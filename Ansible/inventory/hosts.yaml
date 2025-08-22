@@ -1,0 +1,9 @@
+all:
+  children:
+    web:
+      hosts:
+        web1:
+          ansible_host: 35.225.51.124
+          ansible_user: ansible
+          ansible_ssh_private_key_file: ~/.ssh/id_ed25519_devops
+          ansible_python_interpreter: /usr/bin/python3
